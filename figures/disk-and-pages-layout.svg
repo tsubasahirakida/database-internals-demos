@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1500" viewBox="0 0 1600 1500" font-family="'Hiragino Sans', 'Noto Sans JP', sans-serif" fill="#111">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="1500" fill="#fff"/>
+  <text x="800" y="80" font-size="54" text-anchor="middle" font-weight="bold">products のページ 0（8,192 バイト）</text>
+
+  <!-- page -->
+  <g stroke="#111" stroke-width="4">
+    <rect x="300" y="130" width="980" height="120" fill="#dbe7f5"/>
+    <rect x="300" y="250" width="980" height="270" fill="#fde9c8"/>
+    <rect x="300" y="520" width="980" height="350" fill="#fff" stroke-dasharray="16 12"/>
+    <rect x="300" y="870" width="980" height="165" fill="#dcefd9"/>
+    <rect x="300" y="1035" width="980" height="165" fill="#dcefd9"/>
+    <rect x="300" y="1200" width="980" height="170" fill="#dcefd9"/>
+  </g>
+  <text x="790" y="208" font-size="48" text-anchor="middle">ページヘッダ（24 バイト）</text>
+  <g stroke="#111" stroke-width="3" fill="#fff">
+    <rect x="740" y="270" width="500" height="70"/>
+    <rect x="740" y="350" width="500" height="70"/>
+    <rect x="740" y="430" width="500" height="70"/>
+  </g>
+  <g font-size="42">
+    <text x="760" y="320">lp 1（位置 8120）</text>
+    <text x="760" y="400">lp 2（位置 8048）</text>
+    <text x="760" y="480">lp 3（位置 7968）</text>
+  </g>
+  <g font-size="44">
+    <text x="340" y="360">行ポインタ</text>
+    <text x="340" y="420">1本 4 バイト</text>
+  </g>
+
+  <line x1="420" y1="545" x2="420" y2="640" stroke="#111" stroke-width="6" marker-end="url(#arrow)"/>
+  <text x="470" y="605" font-size="42">行ポインタは前から増える</text>
+  <text x="760" y="715" font-size="60" text-anchor="middle">空き領域</text>
+  <line x1="420" y1="845" x2="420" y2="750" stroke="#111" stroke-width="6" marker-end="url(#arrow)"/>
+  <text x="470" y="815" font-size="42">タプルは後ろから詰める</text>
+
+  <g text-anchor="middle">
+    <text x="790" y="945" font-size="48">タプル 3（80 バイト）</text>
+    <text x="790" y="1003" font-size="40">(0,3) デスクライト</text>
+    <text x="790" y="1108" font-size="48">タプル 2（72 バイト）</text>
+    <text x="790" y="1168" font-size="40">(0,2) ノート</text>
+    <text x="790" y="1275" font-size="48">タプル 1（72 バイト）</text>
+    <text x="790" y="1335" font-size="40">(0,1) マグカップ</text>
+  </g>
+
+  <g font-size="42" text-anchor="end">
+    <text x="280" y="145">0</text>
+    <text x="280" y="265">24</text>
+    <text x="280" y="535">36</text>
+    <text x="280" y="885">7968</text>
+    <text x="280" y="1050">8048</text>
+    <text x="280" y="1215">8120</text>
+    <text x="280" y="1385">8192</text>
+  </g>
+  <text x="70" y="585" font-size="40">lower</text>
+  <text x="70" y="835" font-size="40">upper</text>
+
+  <!-- pointers: lp -> tuple (no crossing) -->
+  <g fill="none" stroke="#111" stroke-width="4" marker-end="url(#arrow)">
+    <path d="M1240 305 L 1520 305 L 1520 1285 L 1284 1285"/>
+    <path d="M1240 385 L 1440 385 L 1440 1118 L 1284 1118"/>
+    <path d="M1240 465 L 1360 465 L 1360 952 L 1284 952"/>
+  </g>
+
+  <text x="800" y="1450" font-size="40" text-anchor="middle">左の数字はページの先頭からのバイト位置。高さは実際の比率ではない</text>
+</svg>

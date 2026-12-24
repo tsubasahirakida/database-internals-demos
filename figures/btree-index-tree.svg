@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1560" viewBox="0 0 1600 1560" font-family="'Hiragino Sans', 'Noto Sans JP', sans-serif" fill="#111">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111"/>
+    </marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#666"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="1560" fill="#fff"/>
+  <text x="800" y="80" font-size="54" text-anchor="middle" font-weight="bold">orders_pkey で id = 500000 を探す</text>
+
+  <!-- lines: not on the path -->
+  <g stroke="#666" stroke-width="3" fill="none" marker-end="url(#b)">
+    <path d="M640 290 L 280 436"/>
+    <path d="M960 290 L 1320 436"/>
+    <path d="M660 600 L 280 766"/>
+    <path d="M940 600 L 1320 766"/>
+  </g>
+
+  <!-- path -->
+  <g stroke="#111" stroke-width="10" fill="none" marker-end="url(#a)">
+    <path d="M800 290 L 800 432"/>
+    <path d="M800 600 L 800 762"/>
+    <path d="M800 1102 L 800 1202"/>
+  </g>
+
+  <!-- root -->
+  <rect x="500" y="130" width="600" height="160" fill="#dbe7f5" stroke="#111" stroke-width="10"/>
+  <g text-anchor="middle">
+    <text x="800" y="195" font-size="48">根：ページ 412</text>
+    <text x="800" y="258" font-size="40">下の10ページへの案内</text>
+  </g>
+
+  <!-- internal -->
+  <g stroke="#111" fill="#fde9c8">
+    <rect x="50" y="440" width="410" height="160" stroke-width="4"/>
+    <rect x="530" y="440" width="540" height="160" stroke-width="10"/>
+    <rect x="1140" y="440" width="410" height="160" stroke-width="4"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="255" y="505" font-size="40">中間：ページ 3</text>
+    <text x="255" y="562" font-size="38">〜104,310</text>
+    <text x="800" y="505" font-size="46">中間：ページ 1270</text>
+    <text x="800" y="565" font-size="40">417,241〜521,550</text>
+    <text x="1345" y="505" font-size="40">中間：ページ 2700</text>
+    <text x="1345" y="562" font-size="38">938,791〜</text>
+    <text x="495" y="535" font-size="54">…</text>
+    <text x="1105" y="535" font-size="54">…</text>
+  </g>
+
+  <!-- leaves -->
+  <g stroke="#111" fill="#dcefd9">
+    <rect x="60" y="770" width="360" height="300" stroke-width="4"/>
+    <rect x="510" y="770" width="580" height="330" stroke-width="10"/>
+    <rect x="1180" y="770" width="360" height="300" stroke-width="4"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="240" y="840" font-size="42">葉：ページ 1372</text>
+    <text x="800" y="840" font-size="46">葉：ページ 1373</text>
+    <text x="1360" y="840" font-size="42">葉：ページ 1374</text>
+    <text x="800" y="905" font-size="38">キー → 行の場所</text>
+    <text x="800" y="960" font-size="38">499999 → (3701,128)</text>
+    <text x="800" y="1008" font-size="38" font-weight="bold">500000 → (3701,129)</text>
+    <text x="800" y="1055" font-size="38">500001 → (3701,130)</text>
+    <text x="240" y="930" font-size="38">500000 より</text>
+    <text x="240" y="982" font-size="38">小さいキー</text>
+    <text x="1360" y="930" font-size="38">500000 より</text>
+    <text x="1360" y="982" font-size="38">大きいキー</text>
+  </g>
+  <g stroke="#111" stroke-width="5" marker-start="url(#a)" marker-end="url(#a)">
+    <line x1="424" y1="915" x2="503" y2="915"/>
+    <line x1="1097" y1="915" x2="1176" y2="915"/>
+  </g>
+  <text x="240" y="1125" font-size="38" text-anchor="middle">葉は隣どうしが</text>
+  <text x="240" y="1175" font-size="38" text-anchor="middle">両方向につながる</text>
+
+  <!-- table page -->
+  <rect x="380" y="1210" width="840" height="190" fill="#f1f1f1" stroke="#111" stroke-width="10"/>
+  <g text-anchor="middle">
+    <text x="800" y="1280" font-size="46">テーブル orders のページ 3701</text>
+    <text x="800" y="1355" font-size="40">129番の行（id = 500000）</text>
+  </g>
+
+  <text x="800" y="1470" font-size="42" text-anchor="middle">太い線の順に読む：根 → 中間 → 葉 → テーブル（4ページ）</text>
+  <text x="800" y="1525" font-size="38" text-anchor="middle">インデックスは全部で 2,745 ページ。読むのは 3 ページだけ</text>
+</svg>
