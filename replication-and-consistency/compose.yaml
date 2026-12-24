@@ -1,0 +1,52 @@
+name: replication-and-consistency
+
+services:
+  primary:
+    image: postgres:19.0
+    environment:
+      # デモ用の値。本番では使わない
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: app
+    ports:
+      - '127.0.0.1:5432:5432'
+    volumes:
+      - primary-data:/var/lib/postgresql
+      # 初回の起動時に、レプリケーション用のユーザーを作る
+      - ./primary-init.sh:/docker-entrypoint-initdb.d/primary-init.sh:ro
+    healthcheck:
+      test: ['CMD', 'pg_isready', '-h', '127.0.0.1', '-U', 'postgres', '-d', 'app']
+      interval: 1s
+      retries: 30
+
+  standby:
+    image: postgres:19.0
+    user: postgres
+    environment:
+      PGPASSWORD: replicator
+    # データがなければ、プライマリの写しを取ってから起動する。
+    # -R は、standby.signal と接続先の設定（primary_conninfo）を書く
+    entrypoint:
+      - bash
+      - -c
+      - |
+        set -e
+        if [ ! -s "$$PGDATA/PG_VERSION" ]; then
+          pg_basebackup -h primary -U replicator -D "$$PGDATA" -R -X stream
+          chmod 700 "$$PGDATA"
+        fi
+        exec postgres
+    ports:
+      - '127.0.0.1:5433:5432'
+    volumes:
+      - standby-data:/var/lib/postgresql
+    depends_on:
+      primary:
+        condition: service_healthy
+    healthcheck:
+      test: ['CMD', 'pg_isready', '-h', '127.0.0.1', '-U', 'postgres', '-d', 'app']
+      interval: 1s
+      retries: 30
+
+volumes:
+  primary-data:
+  standby-data:
