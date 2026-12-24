@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="2200" viewBox="0 0 1600 2200" font-family="'Hiragino Sans', 'Noto Sans JP', sans-serif" fill="#111">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="2200" fill="#fff"/>
+
+  <!-- ===== Nested Loop ===== -->
+  <text x="60" y="80" font-size="54" font-weight="bold">Nested Loop：1行ごとに内側を探す</text>
+  <text x="270" y="155" font-size="42" text-anchor="middle">外側</text>
+  <text x="1170" y="155" font-size="42" text-anchor="middle">内側（インデックスで引く）</text>
+  <g fill="#dbe7f5" stroke="#111" stroke-width="4">
+    <rect x="100" y="185" width="340" height="90"/>
+    <rect x="100" y="305" width="340" height="90"/>
+    <rect x="100" y="425" width="340" height="90"/>
+  </g>
+  <g fill="#fde9c8" stroke="#111" stroke-width="4">
+    <rect x="900" y="185" width="540" height="90"/>
+    <rect x="900" y="305" width="540" height="90"/>
+    <rect x="900" y="425" width="540" height="90"/>
+  </g>
+  <g font-size="40" text-anchor="middle">
+    <text x="270" y="244">利用者 1</text>
+    <text x="270" y="364">利用者 2</text>
+    <text x="270" y="484">利用者 3</text>
+    <text x="1170" y="244">利用者 1 の注文</text>
+    <text x="1170" y="364">利用者 2 の注文</text>
+    <text x="1170" y="484">利用者 3 の注文</text>
+    <text x="670" y="215">1回目</text>
+    <text x="670" y="335">2回目</text>
+    <text x="670" y="455">3回目</text>
+  </g>
+  <g stroke="#111" stroke-width="7" marker-end="url(#a)">
+    <line x1="445" y1="235" x2="892" y2="235"/>
+    <line x1="445" y1="355" x2="892" y2="355"/>
+    <line x1="445" y1="475" x2="892" y2="475"/>
+  </g>
+  <text x="800" y="590" font-size="42" text-anchor="middle">外側の行数だけ、内側を実行する（loops）</text>
+
+  <line x1="60" y1="650" x2="1540" y2="650" stroke="#999" stroke-width="3"/>
+
+  <!-- ===== Hash Join ===== -->
+  <text x="60" y="740" font-size="54" font-weight="bold">Hash Join：片方をハッシュ表にし、他方を流す</text>
+  <text x="270" y="820" font-size="42" text-anchor="middle">① 小さいほうを読む</text>
+  <text x="800" y="820" font-size="42" text-anchor="middle">② ハッシュ表</text>
+  <text x="1330" y="820" font-size="42" text-anchor="middle">③ 大きいほうを流す</text>
+  <g fill="#dbe7f5" stroke="#111" stroke-width="4">
+    <rect x="100" y="850" width="340" height="80"/>
+    <rect x="100" y="945" width="340" height="80"/>
+    <rect x="100" y="1040" width="340" height="80"/>
+  </g>
+  <g fill="#dcefd9" stroke="#111" stroke-width="8">
+    <rect x="620" y="850" width="360" height="270"/>
+  </g>
+  <g fill="#fde9c8" stroke="#111" stroke-width="4">
+    <rect x="1160" y="850" width="340" height="80"/>
+    <rect x="1160" y="945" width="340" height="80"/>
+    <rect x="1160" y="1040" width="340" height="80"/>
+  </g>
+  <g font-size="40" text-anchor="middle">
+    <text x="270" y="905">利用者 1</text>
+    <text x="270" y="1000">利用者 2</text>
+    <text x="270" y="1095">利用者 3</text>
+    <text x="800" y="915">id 1 → 名前</text>
+    <text x="800" y="1000">id 2 → 名前</text>
+    <text x="800" y="1085">id 3 → 名前</text>
+    <text x="1330" y="905">注文（利用者 3）</text>
+    <text x="1330" y="1000">注文（利用者 1）</text>
+    <text x="1330" y="1095">注文（利用者 2）</text>
+  </g>
+  <g stroke="#111" stroke-width="7" marker-end="url(#a)">
+    <line x1="445" y1="985" x2="608" y2="985"/>
+    <line x1="1155" y1="985" x2="992" y2="985"/>
+  </g>
+  <text x="800" y="1200" font-size="42" text-anchor="middle">どちらのテーブルも1回ずつ読む。等値の結合だけ</text>
+  <text x="800" y="1260" font-size="42" text-anchor="middle">ハッシュ表がメモリに入らなければ、分けて一時ファイルへ</text>
+
+  <line x1="60" y1="1320" x2="1540" y2="1320" stroke="#999" stroke-width="3"/>
+
+  <!-- ===== Merge Join ===== -->
+  <text x="60" y="1410" font-size="54" font-weight="bold">Merge Join：並んだ2本を突き合わせる</text>
+  <text x="400" y="1495" font-size="42" text-anchor="middle">注文（id の順）</text>
+  <text x="1200" y="1495" font-size="42" text-anchor="middle">明細（order_id の順）</text>
+  <g fill="#dbe7f5" stroke="#111" stroke-width="4">
+    <rect x="220" y="1525" width="360" height="90"/>
+    <rect x="220" y="1700" width="360" height="90"/>
+    <rect x="220" y="1875" width="360" height="90"/>
+  </g>
+  <g fill="#fde9c8" stroke="#111" stroke-width="4">
+    <rect x="1020" y="1525" width="360" height="80"/>
+    <rect x="1020" y="1610" width="360" height="80"/>
+    <rect x="1020" y="1700" width="360" height="80"/>
+    <rect x="1020" y="1785" width="360" height="80"/>
+    <rect x="1020" y="1875" width="360" height="80"/>
+    <rect x="1020" y="1960" width="360" height="80"/>
+  </g>
+  <g font-size="40" text-anchor="middle">
+    <text x="400" y="1584">注文 1</text>
+    <text x="400" y="1759">注文 2</text>
+    <text x="400" y="1934">注文 3</text>
+    <text x="1200" y="1580">明細 1-a</text>
+    <text x="1200" y="1665">明細 1-b</text>
+    <text x="1200" y="1755">明細 2-a</text>
+    <text x="1200" y="1840">明細 2-b</text>
+    <text x="1200" y="1930">明細 3-a</text>
+    <text x="1200" y="2015">明細 3-b</text>
+  </g>
+  <g stroke="#111" stroke-width="5">
+    <line x1="580" y1="1570" x2="1020" y2="1565"/>
+    <line x1="580" y1="1570" x2="1020" y2="1650"/>
+    <line x1="580" y1="1745" x2="1020" y2="1740"/>
+    <line x1="580" y1="1745" x2="1020" y2="1825"/>
+    <line x1="580" y1="1920" x2="1020" y2="1915"/>
+    <line x1="580" y1="1920" x2="1020" y2="2000"/>
+  </g>
+  <g stroke="#111" stroke-width="10" marker-end="url(#a)">
+    <line x1="140" y1="1530" x2="140" y2="1960"/>
+    <line x1="1460" y1="1530" x2="1460" y2="2035"/>
+  </g>
+  <text x="800" y="2120" font-size="42" text-anchor="middle">両方を上から下へ進む</text>
+  <text x="800" y="2175" font-size="42" text-anchor="middle">並んでいないときは、先に並べ替える</text>
+</svg>

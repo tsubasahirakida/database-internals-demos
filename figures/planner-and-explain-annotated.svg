@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1800" viewBox="0 0 1600 1800" font-family="'Hiragino Sans', 'Noto Sans JP', sans-serif" fill="#111">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="1800" fill="#fff"/>
+
+  <!-- tree -->
+  <text x="800" y="75" font-size="54" text-anchor="middle" font-weight="bold">読む順は、一番内側から外へ</text>
+  <g stroke="#111" stroke-width="4">
+    <rect x="80" y="120" width="1090" height="90" fill="#f1f1f1"/>
+    <rect x="160" y="250" width="1090" height="90" fill="#dcefd9"/>
+    <rect x="240" y="380" width="1090" height="90" fill="#fde9c8"/>
+    <rect x="320" y="510" width="1090" height="90" fill="#dbe7f5"/>
+  </g>
+  <g font-size="40" font-family="Menlo, monospace">
+    <text x="110" y="180">Sort</text>
+    <text x="190" y="310">-&gt; HashAggregate</text>
+    <text x="270" y="440">-&gt; Bitmap Heap Scan on orders</text>
+    <text x="350" y="570">-&gt; Bitmap Index Scan</text>
+  </g>
+  <g font-size="38" text-anchor="end">
+    <text x="1140" y="178">④ 並べる</text>
+    <text x="1220" y="308">③ 数える</text>
+    <text x="1300" y="438">② 行を読む</text>
+    <text x="1380" y="568">① 行の場所を集める</text>
+  </g>
+  <line x1="1490" y1="600" x2="1490" y2="135" stroke="#111" stroke-width="10" marker-end="url(#a)"/>
+
+  <line x1="60" y1="660" x2="1540" y2="660" stroke="#999" stroke-width="3"/>
+
+  <!-- one node -->
+  <text x="800" y="745" font-size="54" text-anchor="middle" font-weight="bold">② の行の見方</text>
+  <rect x="50" y="785" width="1500" height="450" fill="#f7f7f7" stroke="#111" stroke-width="3"/>
+  <g font-size="40" font-family="Menlo, monospace">
+    <text x="90" y="845">Bitmap Heap Scan on orders</text>
+    <text x="150" y="970">(cost=110.69..8030.40</text>
+    <text x="800" y="970">rows=9583</text>
+    <text x="1070" y="970">width=6)</text>
+    <text x="150" y="1100">(actual time=1.178..7.169</text>
+    <text x="840" y="1100">rows=9786.00</text>
+    <text x="1200" y="1100">loops=1)</text>
+    <text x="90" y="1195">Buffers: shared hit=5512</text>
+  </g>
+  <!-- marks -->
+  <g fill="none" stroke="#111" stroke-width="5">
+    <rect x="140" y="927" width="540" height="62"/>
+    <rect x="785" y="927" width="250" height="62" stroke-dasharray="14 8"/>
+    <rect x="140" y="1057" width="640" height="62"/>
+    <rect x="825" y="1057" width="320" height="62" stroke-dasharray="14 8"/>
+    <rect x="1185" y="1057" width="220" height="62"/>
+    <rect x="80" y="1152" width="620" height="62"/>
+  </g>
+  <g font-size="44" font-weight="bold" text-anchor="middle">
+    <text x="410" y="915">A</text>
+    <text x="910" y="915">B</text>
+    <text x="460" y="1045">C</text>
+    <text x="985" y="1045">D</text>
+    <text x="1295" y="1045">E</text>
+    <text x="740" y="1198">F</text>
+  </g>
+
+  <!-- legend -->
+  <g font-size="42">
+    <text x="60" y="1295"><tspan font-weight="bold">A</tspan>　cost：見積もりのコスト。時間ではない</text>
+    <text x="150" y="1350">（最初の1行まで..全部返すまで）</text>
+    <text x="60" y="1425"><tspan font-weight="bold">B</tspan>　rows：見積もりの行数（点線の枠）</text>
+    <text x="60" y="1500"><tspan font-weight="bold">C</tspan>　actual time：実際の時間（ミリ秒）</text>
+    <text x="60" y="1575"><tspan font-weight="bold">D</tspan>　rows：実際の行数（点線の枠）。B と比べる</text>
+    <text x="60" y="1650"><tspan font-weight="bold">E</tspan>　loops：このノードを実行した回数</text>
+    <text x="150" y="1705">C と D は1回あたりの平均</text>
+    <text x="60" y="1775"><tspan font-weight="bold">F</tspan>　Buffers：読んだページ数（下のノードの分を含む）</text>
+  </g>
+</svg>
