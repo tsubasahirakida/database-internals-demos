@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1480" viewBox="0 0 1600 1480" font-family="'Hiragino Sans', 'Noto Sans JP', sans-serif" fill="#111">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="1480" fill="#fff"/>
+  <text x="800" y="80" font-size="54" text-anchor="middle" font-weight="bold">新しいキーは、葉のどこに入るか</text>
+
+  <!-- panel 1 -->
+  <text x="60" y="170" font-size="48" font-weight="bold">連番の bigint、UUID v7：右端の葉に集まる</text>
+  <g text-anchor="middle">
+    <rect x="1250" y="210" width="290" height="90" fill="#fde9c8" stroke="#111" stroke-width="8"/>
+    <text x="1395" y="270" font-size="40">新しいキー</text>
+  </g>
+  <path d="M1395 305 L 1395 370" stroke="#111" stroke-width="10" fill="none" marker-end="url(#a)"/>
+  <!-- leaves: 90% full -->
+  <g stroke="#111" stroke-width="4" fill="#fff">
+    <rect x="60" y="380" width="250" height="260"/>
+    <rect x="350" y="380" width="250" height="260"/>
+    <rect x="640" y="380" width="250" height="260"/>
+    <rect x="930" y="380" width="250" height="260"/>
+    <rect x="1220" y="380" width="320" height="260" stroke-width="10"/>
+  </g>
+  <g fill="#9fcf95">
+    <rect x="62" y="406" width="246" height="232"/>
+    <rect x="352" y="406" width="246" height="232"/>
+    <rect x="642" y="406" width="246" height="232"/>
+    <rect x="932" y="406" width="246" height="232"/>
+    <rect x="1225" y="520" width="310" height="115"/>
+  </g>
+  <g text-anchor="middle" font-size="38">
+    <text x="185" y="530">古いキー</text>
+    <text x="475" y="530">…</text>
+    <text x="765" y="530">…</text>
+    <text x="1055" y="530">…</text>
+    <text x="1380" y="475">書き込み中</text>
+    <text x="1380" y="590">新しいキー</text>
+  </g>
+  <text x="800" y="700" font-size="40" text-anchor="middle">埋まった葉には、新しいキーが入らない。葉の詰まりは約90%</text>
+
+  <line x1="60" y1="760" x2="1540" y2="760" stroke="#666" stroke-width="3" stroke-dasharray="14 10"/>
+
+  <!-- panel 2 -->
+  <text x="60" y="840" font-size="48" font-weight="bold">UUID v4：どの葉にも入る</text>
+  <g text-anchor="middle">
+    <rect x="655" y="875" width="290" height="90" fill="#fde9c8" stroke="#111" stroke-width="8"/>
+    <text x="800" y="935" font-size="40">新しいキー</text>
+  </g>
+  <g stroke="#111" stroke-width="8" fill="none" marker-end="url(#a)">
+    <path d="M660 968 L 200 1045"/>
+    <path d="M720 968 L 490 1045"/>
+    <path d="M800 968 L 800 1045"/>
+    <path d="M880 968 L 1100 1045"/>
+    <path d="M940 968 L 1390 1045"/>
+  </g>
+  <g stroke="#111" stroke-width="10" fill="#fff">
+    <rect x="60" y="1055" width="250" height="260"/>
+    <rect x="350" y="1055" width="250" height="260"/>
+    <rect x="640" y="1055" width="320" height="260"/>
+    <rect x="1000" y="1055" width="250" height="260"/>
+    <rect x="1290" y="1055" width="250" height="260"/>
+  </g>
+  <g fill="#9fcf95">
+    <rect x="65" y="1130" width="240" height="180"/>
+    <rect x="355" y="1090" width="240" height="220"/>
+    <rect x="645" y="1160" width="310" height="150"/>
+    <rect x="1005" y="1100" width="240" height="210"/>
+    <rect x="1295" y="1180" width="240" height="130"/>
+  </g>
+  <g text-anchor="middle" font-size="38">
+    <text x="800" y="1130">分割の跡</text>
+    <text x="800" y="1250">半分ほど</text>
+  </g>
+  <text x="800" y="1385" font-size="40" text-anchor="middle">どの葉も書き換わる。満杯の葉は2つに分かれ、空きが残る</text>
+  <text x="800" y="1445" font-size="40" text-anchor="middle">葉の詰まりは約71%（緑の部分がキー）</text>
+</svg>
