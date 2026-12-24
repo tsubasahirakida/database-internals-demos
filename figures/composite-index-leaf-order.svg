@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1480" viewBox="0 0 1600 1480" font-family="'Hiragino Sans', 'Noto Sans JP', sans-serif" fill="#111">
+  <rect width="1600" height="1480" fill="#fff"/>
+  <text x="800" y="70" font-size="50" text-anchor="middle" font-weight="bold">user_id = 42 の、10月以降の注文を探す</text>
+  <text x="800" y="130" font-size="36" text-anchor="middle">葉の並びの模式図。● が条件に合う行、太い枠が読む範囲</text>
+
+  <!-- headers -->
+  <g text-anchor="middle" font-weight="bold">
+    <text x="400" y="215" font-size="46">(user_id, created_at)</text>
+    <text x="1200" y="215" font-size="46">(created_at, user_id)</text>
+  </g>
+  <g text-anchor="middle" font-size="36">
+    <text x="400" y="270">先に user_id の順</text>
+    <text x="1200" y="270">先に日付の順</text>
+  </g>
+
+  <!-- read ranges -->
+  <rect x="80" y="654" width="640" height="246" fill="#dbe7f5" stroke="#111" stroke-width="10"/>
+  <rect x="880" y="490" width="640" height="656" fill="#dbe7f5" stroke="#111" stroke-width="10"/>
+
+  <!-- row separators -->
+  <g stroke="#bbb" stroke-width="2">
+    <path d="M80 408 H720 M80 490 H720 M80 572 H720 M80 982 H720 M80 1064 H720"/>
+    <path d="M880 408 H1520"/>
+    <path d="M880 572 H1520 M880 654 H1520 M880 736 H1520 M880 818 H1520 M880 900 H1520 M880 982 H1520 M880 1064 H1520"/>
+  </g>
+
+  <!-- left entries -->
+  <g font-size="40">
+    <text x="150" y="380">user 41、11/02</text>
+    <text x="150" y="462">user 41、12/09</text>
+    <text x="150" y="544">user 42、02/14</text>
+    <text x="150" y="626">user 42、08/30</text>
+    <g font-weight="bold">
+      <text x="100" y="708">● user 42、10/05</text>
+      <text x="100" y="790">● user 42、11/21</text>
+      <text x="100" y="872">● user 42、12/03</text>
+    </g>
+    <text x="150" y="954">user 43、01/07</text>
+    <text x="150" y="1036">user 43、03/18</text>
+    <text x="150" y="1118">user 43、06/25</text>
+  </g>
+
+  <!-- right entries -->
+  <g font-size="40">
+    <text x="950" y="380">09/29、user 815</text>
+    <text x="950" y="462">09/30、user 3307</text>
+    <text x="950" y="544">10/01、user 6012</text>
+    <text x="900" y="626" font-weight="bold">● 10/05、user 42</text>
+    <text x="950" y="708">10/05、user 977</text>
+    <text x="950" y="790">（ほかの利用者が続く）</text>
+    <text x="900" y="872" font-weight="bold">● 11/21、user 42</text>
+    <text x="950" y="954">11/30、user 8804</text>
+    <text x="900" y="1036" font-weight="bold">● 12/03、user 42</text>
+    <text x="950" y="1118">12/14、user 151</text>
+  </g>
+
+  <!-- summary -->
+  <g text-anchor="middle">
+    <text x="400" y="1225" font-size="40">合う行が隣に並ぶ</text>
+    <text x="1200" y="1225" font-size="40">10月以降を全部読み、</text>
+    <text x="1200" y="1280" font-size="40">user_id が違う行を捨てる</text>
+    <text x="400" y="1390" font-size="54" font-weight="bold">26 ページ</text>
+    <text x="1200" y="1390" font-size="54" font-weight="bold">845 ページ</text>
+    <text x="800" y="1455" font-size="34">ページ数はデモの実測（インデックスとテーブルの合計）</text>
+  </g>
+</svg>
