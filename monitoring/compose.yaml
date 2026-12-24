@@ -1,0 +1,28 @@
+name: monitoring
+
+services:
+  db:
+    image: postgres:19.0
+    command:
+      - postgres
+      # SQL ごとの統計を取る。起動時の指定が要る
+      - -c
+      - shared_preload_libraries=pg_stat_statements
+      # 200ms 以上かかった SQL をログに残す
+      - -c
+      - log_min_duration_statement=200ms
+    environment:
+      # デモ用の値。本番では使わない
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: app
+    ports:
+      - '127.0.0.1:5432:5432'
+    volumes:
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      test: ['CMD', 'pg_isready', '-h', '127.0.0.1', '-U', 'postgres', '-d', 'app']
+      interval: 1s
+      retries: 30
+
+volumes:
+  db-data:

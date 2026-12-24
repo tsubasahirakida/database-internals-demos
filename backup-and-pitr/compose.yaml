@@ -1,0 +1,49 @@
+name: backup-and-pitr
+
+services:
+  # 本番に見立てた DB。WAL を archive ボリュームに写していく
+  db:
+    image: postgres:19.0
+    command:
+      - postgres
+      - -c
+      - archive_mode=on
+      - -c
+      - archive_command=test ! -f /archive/%f && cp %p /archive/%f
+    environment:
+      # デモ用の値。本番では使わない
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: app
+    ports:
+      - '127.0.0.1:5432:5432'
+    volumes:
+      - db-data:/var/lib/postgresql
+      - archive:/archive
+      - backup:/backup
+    healthcheck:
+      test: ['CMD', 'pg_isready', '-h', '127.0.0.1', '-U', 'postgres', '-d', 'app']
+      interval: 1s
+      retries: 30
+
+  # 復旧先。05-restore.sh で起動する
+  restore:
+    image: postgres:19.0
+    profiles: [restore]
+    environment:
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - '127.0.0.1:5433:5432'
+    volumes:
+      - restore-data:/var/lib/postgresql
+      - archive:/archive:ro
+      - backup:/backup:ro
+    healthcheck:
+      test: ['CMD', 'pg_isready', '-h', '127.0.0.1', '-U', 'postgres', '-d', 'app']
+      interval: 1s
+      retries: 60
+
+volumes:
+  db-data:
+  restore-data:
+  archive:
+  backup:
