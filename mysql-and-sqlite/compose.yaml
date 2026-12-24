@@ -1,0 +1,37 @@
+name: mysql-and-sqlite
+
+services:
+  mysql:
+    image: mysql:9.7.4
+    environment:
+      # デモ用の値。本番では使わない
+      MYSQL_ROOT_PASSWORD: mysql
+      MYSQL_DATABASE: app
+    ports:
+      - '127.0.0.1:3306:3306'
+    volumes:
+      - mysqldata:/var/lib/mysql
+    healthcheck:
+      test: ['CMD', 'mysqladmin', 'ping', '-h', '127.0.0.1', '-uroot', '-pmysql']
+      interval: 2s
+      timeout: 5s
+      retries: 60
+
+  db:
+    image: postgres:19.0
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: app
+    ports:
+      - '127.0.0.1:5432:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -h 127.0.0.1 -U postgres -d app']
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  mysqldata:
+  pgdata:

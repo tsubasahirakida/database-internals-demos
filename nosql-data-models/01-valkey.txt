@@ -1,0 +1,10 @@
+SET session:abc "user:42"
+EXPIRE session:abc 1800
+GET session:abc
+TTL session:abc
+ZADD ranking 120 keyboard 95 mouse 210 monitor
+ZINCRBY ranking 100 mouse
+ZRANGE ranking 0 2 REV WITHSCORES
+CONFIG GET save
+CONFIG GET appendonly
+CONFIG GET appendfsync

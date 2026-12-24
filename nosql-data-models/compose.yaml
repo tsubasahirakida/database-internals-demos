@@ -1,0 +1,44 @@
+name: nosql-data-models
+
+services:
+  valkey:
+    image: valkey/valkey:9.2.2
+    ports:
+      - '127.0.0.1:6379:6379'
+    volumes:
+      - valkeydata:/data
+
+  mongo:
+    image: mongo:9.0.9
+    ports:
+      - '127.0.0.1:27017:27017'
+    volumes:
+      - mongodata:/data/db
+      # mongosh で流すスクリプトを読めるようにする
+      - ./:/demo:ro
+    healthcheck:
+      test: ['CMD', 'mongosh', '--quiet', '--eval', 'db.adminCommand({ ping: 1 })']
+      interval: 2s
+      timeout: 10s
+      retries: 30
+
+  db:
+    image: postgres:19.0
+    environment:
+      # デモ用の値。本番では使わない
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: app
+    ports:
+      - '127.0.0.1:5432:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -h 127.0.0.1 -U postgres -d app']
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  valkeydata:
+  mongodata:
+  pgdata:

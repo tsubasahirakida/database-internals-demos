@@ -1,0 +1,11 @@
+-- MySQL：トランザクションの中で CREATE TABLE して、ROLLBACK する
+DROP TABLE IF EXISTS notes, coupons;
+CREATE TABLE notes (body VARCHAR(20));
+
+START TRANSACTION;
+INSERT INTO notes VALUES ('before ddl');
+CREATE TABLE coupons (code VARCHAR(20));
+ROLLBACK;
+
+SHOW TABLES LIKE 'coupons';
+SELECT * FROM notes;

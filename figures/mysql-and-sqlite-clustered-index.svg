@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1780" viewBox="0 0 1600 1780" font-family="'Hiragino Sans', 'Noto Sans JP', sans-serif" fill="#111">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="1780" fill="#fff"/>
+
+  <!-- PostgreSQL -->
+  <text x="800" y="75" font-size="54" text-anchor="middle" font-weight="bold">PostgreSQL：行はヒープ（順不同のページ）にある</text>
+
+  <g stroke="#111" stroke-width="5" fill="#dbe7f5">
+    <rect x="60" y="130" width="650" height="230"/>
+    <rect x="890" y="130" width="650" height="230"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="385" y="200" font-size="46" font-weight="bold">主キーのインデックスの葉</text>
+    <text x="385" y="285" font-size="44">id 42 → ctid (12,3)</text>
+    <text x="1215" y="200" font-size="46" font-weight="bold">email のインデックスの葉</text>
+    <text x="1215" y="285" font-size="44">sato@… → ctid (12,3)</text>
+  </g>
+
+  <g stroke="#111" stroke-width="9" fill="none" marker-end="url(#a)">
+    <path d="M385 362 L 640 490"/>
+    <path d="M1215 362 L 960 490"/>
+  </g>
+
+  <rect x="330" y="500" width="940" height="200" fill="#f1f1f1" stroke="#111" stroke-width="5"/>
+  <g text-anchor="middle">
+    <text x="800" y="575" font-size="46" font-weight="bold">テーブル（ヒープ）のページ 12</text>
+    <text x="800" y="655" font-size="44">3番の行：id=42, email, name, …</text>
+  </g>
+  <text x="800" y="770" font-size="42" text-anchor="middle">どのインデックスからも、行の場所へ直接向かう</text>
+
+  <line x1="40" y1="830" x2="1560" y2="830" stroke="#111" stroke-width="4" stroke-dasharray="18 14"/>
+
+  <!-- InnoDB -->
+  <text x="800" y="915" font-size="54" text-anchor="middle" font-weight="bold">InnoDB：行は主キーの B-tree の葉にある</text>
+
+  <rect x="360" y="970" width="880" height="220" fill="#dbe7f5" stroke="#111" stroke-width="5"/>
+  <g text-anchor="middle">
+    <text x="800" y="1045" font-size="46" font-weight="bold">email のインデックスの葉</text>
+    <text x="800" y="1130" font-size="44">sato@… → id 42（主キーの値）</text>
+  </g>
+
+  <path d="M800 1192 L 800 1272" stroke="#111" stroke-width="9" fill="none" marker-end="url(#a)"/>
+  <text x="840" y="1245" font-size="40">id 42 で、もう一度たどる</text>
+
+  <rect x="475" y="1282" width="650" height="120" fill="#fde9c8" stroke="#111" stroke-width="5"/>
+  <text x="800" y="1358" font-size="46" text-anchor="middle" font-weight="bold">主キーの木の根・中間</text>
+
+  <path d="M800 1404 L 800 1472" stroke="#111" stroke-width="9" fill="none" marker-end="url(#a)"/>
+
+  <rect x="230" y="1482" width="1140" height="180" fill="#dcefd9" stroke="#111" stroke-width="5"/>
+  <g text-anchor="middle">
+    <text x="800" y="1552" font-size="46" font-weight="bold">主キーの木の葉（＝テーブルそのもの）</text>
+    <text x="800" y="1630" font-size="44">id=42, email, name, … 行の全部の列</text>
+  </g>
+
+  <text x="800" y="1735" font-size="42" text-anchor="middle">主キーで引くときは、下の木だけで行に届く</text>
+</svg>

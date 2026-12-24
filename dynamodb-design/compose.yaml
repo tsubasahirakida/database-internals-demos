@@ -1,0 +1,15 @@
+name: dynamodb-design
+
+services:
+  dynamodb:
+    image: amazon/dynamodb-local:3.3.2
+    # -inMemory：データをメモリだけに置く。止めると消える
+    command: ['-jar', 'DynamoDBLocal.jar', '-sharedDb', '-inMemory']
+    ports:
+      - '127.0.0.1:8000:8000'
+    healthcheck:
+      # 認証なしの GET は 400 が返る。応答があれば起動済みとみなす
+      test: ['CMD', 'curl', '-s', '-o', '/dev/null', 'http://localhost:8000']
+      interval: 2s
+      timeout: 5s
+      retries: 30

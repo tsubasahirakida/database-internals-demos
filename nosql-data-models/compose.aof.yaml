@@ -1,0 +1,4 @@
+# compose.yaml に重ねて使う。Valkey を AOF ありで起動する
+services:
+  valkey:
+    command: ['valkey-server', '--appendonly', 'yes']
