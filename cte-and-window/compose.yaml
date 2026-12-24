@@ -1,0 +1,20 @@
+name: cte-and-window
+
+services:
+  db:
+    image: postgres:19.0
+    environment:
+      # デモ用の値。本番では使わない
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: app
+    ports:
+      - '127.0.0.1:5432:5432'
+    volumes:
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      test: ['CMD', 'pg_isready', '-h', '127.0.0.1', '-U', 'postgres', '-d', 'app']
+      interval: 1s
+      retries: 30
+
+volumes:
+  db-data:

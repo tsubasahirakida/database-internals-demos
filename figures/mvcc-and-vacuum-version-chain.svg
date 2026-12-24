@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1370" viewBox="0 0 1600 1370" font-family="'Hiragino Sans', 'Noto Sans JP', sans-serif" fill="#111">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="1370" fill="#fff"/>
+  <text x="800" y="80" font-size="54" text-anchor="middle" font-weight="bold">id = 1 の行には、2つのバージョンがある</text>
+  <text x="800" y="140" font-size="40" text-anchor="middle">（714 で INSERT し、715 で stock を 30 から 29 に UPDATE した）</text>
+
+  <!-- version 1 -->
+  <rect x="80" y="190" width="640" height="420" fill="#fde9c8" stroke="#111" stroke-width="4"/>
+  <text x="400" y="255" font-size="48" text-anchor="middle" font-weight="bold">古いバージョン (0,1)</text>
+  <g font-size="44">
+    <text x="130" y="340">stock = 30</text>
+    <text x="130" y="420">xmin = 714（作った）</text>
+    <text x="130" y="500">xmax = 715（消した）</text>
+    <text x="130" y="580">t_ctid → (0,2)（次の版）</text>
+  </g>
+
+  <!-- version 2 -->
+  <rect x="880" y="190" width="640" height="420" fill="#dcefd9" stroke="#111" stroke-width="4"/>
+  <text x="1200" y="255" font-size="48" text-anchor="middle" font-weight="bold">新しいバージョン (0,2)</text>
+  <g font-size="44">
+    <text x="930" y="340">stock = 29</text>
+    <text x="930" y="420">xmin = 715（作った）</text>
+    <text x="930" y="500">xmax = 0（消されていない）</text>
+    <text x="930" y="580">t_ctid = (0,2)（自分自身）</text>
+  </g>
+  <line x1="720" y1="575" x2="870" y2="575" stroke="#111" stroke-width="7" marker-end="url(#arrow)"/>
+
+  <!-- before commit -->
+  <g stroke="#111" stroke-width="4" fill="#dbe7f5">
+    <rect x="80" y="700" width="640" height="190"/>
+    <rect x="880" y="700" width="640" height="190"/>
+  </g>
+  <g font-size="44" text-anchor="middle">
+    <text x="400" y="775">セッション B（別の人）</text>
+    <text x="400" y="850">stock = 30 が見える</text>
+    <text x="1200" y="775">セッション A（715 自身）</text>
+    <text x="1200" y="850">stock = 29 が見える</text>
+  </g>
+  <g stroke="#111" stroke-width="6" marker-end="url(#arrow)">
+    <line x1="400" y1="700" x2="400" y2="620"/>
+    <line x1="1200" y1="700" x2="1200" y2="620"/>
+  </g>
+  <text x="80" y="960" font-size="46" font-weight="bold">① 上の2つは、715 が COMMIT する前の読み方</text>
+
+  <!-- after commit -->
+  <text x="80" y="1045" font-size="48" font-weight="bold">② 715 が COMMIT した後に始めた文で読むと</text>
+  <rect x="880" y="1085" width="640" height="190" fill="#dbe7f5" stroke="#111" stroke-width="4"/>
+  <g font-size="44" text-anchor="middle">
+    <text x="1200" y="1160">セッション B も</text>
+    <text x="1200" y="1235">stock = 29 が見える</text>
+  </g>
+  <g font-size="42">
+    <text x="80" y="1140">古い版は上書きされない。</text>
+    <text x="80" y="1205">変わるのは「どちらが見えるか」で、</text>
+    <text x="80" y="1270">片付けられるまで残る</text>
+  </g>
+  <text x="800" y="1340" font-size="38" text-anchor="middle">番号は実行のたびに変わる。(0,1) は「0 ページ目の 1 番」</text>
+</svg>
